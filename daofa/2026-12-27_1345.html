@@ -88,6 +88,17 @@ if (['file:','content:','blob:'].includes(location.protocol)) {
   document.querySelector('.save').hidden=true;
   document.querySelector('#offline').hidden=false;
   document.querySelector('#catalog').href='https://koderlee.github.io/SZZK27/list.html';
+} else if (window.Blob && window.URL && URL.createObjectURL) {
+  const link=document.querySelector('.save');
+  const copy=document.documentElement.cloneNode(true);
+  copy.querySelectorAll("input").forEach(el=>el.removeAttribute("checked"));
+  copy.querySelectorAll("textarea,.lines").forEach(el=>el.textContent="");
+  copy.querySelectorAll("details").forEach(el=>el.removeAttribute("open"));
+  copy.querySelector(".save").hidden=true;
+  copy.querySelector("#offline").hidden=false;
+  copy.querySelector("#catalog").href="https://koderlee.github.io/SZZK27/list.html";
+  const file=new Blob(["<!doctype html>\n",copy.outerHTML],{type:"text/html;charset=utf-8"});
+  link.href=URL.createObjectURL(file);
 }
 const panel=document.querySelector('details');let previous;
 window.addEventListener('beforeprint',()=>{previous=panel.open;panel.open=true;document.querySelectorAll('textarea').forEach(t=>t.nextElementSibling.textContent=t.value)});
